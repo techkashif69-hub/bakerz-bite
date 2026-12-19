@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bakerz Bite | Luxury Artisan Bakery, Patisserie & Cafe</title>
+<meta name="description" content="Bakerz Bite is an artisan bakery, patisserie and cafe in Clifton Block 4, Karachi. Browse cakes, pastries, cookies and pies, and design a custom cake.">
+
+<!-- Bootstrap CSS -->
+<link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<!-- Bootstrap Icons -->
+<link href="assets/vendor/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+<!-- Fonts (local) -->
+<link rel="stylesheet" href="assets/css/fonts.css">
+
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body class="is-loading">
+<a class="skip-link" href="#mainBakerySite">Skip to main content</a>
+
+<!-- loading screen -->
+<div id="pagePreloader" aria-live="polite">
+    <div class="loader-ring-wrap">
+        <div class="loader-ring"></div>
+        <div class="loader-ring-inner"></div>
+        <div class="loader-emblem"><i class="bi bi-cup-hot-fill"></i></div>
+    </div>
+    <div class="loader-brand">Bakerz Bite</div>
+    <div class="loader-sub">Artisan Bakery &amp; Patisserie</div>
+    <div class="loader-bar-track">
+        <div class="loader-bar-fill" id="loaderBarFill"></div>
+    </div>
+    <div class="loader-status" id="loaderStatus">Loading JSON Bakery Catalog...</div>
+</div>
+
+<div id="libWarning" class="alert alert-warning m-3" role="alert" hidden>Some parts of this page could not load. Please check your internet connection and refresh.</div>
+
+<!-- Sidebar removed: navigation remains available in the main header. -->
+
+<!-- top bar -->
+<div class="topbar">
+<div class="container-fluid d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <div>
+        <i class="bi bi-geo-alt-fill"></i>
+        <span>Clifton Block 4, Karachi, Pakistan</span>
+        <span class="mx-2 opacity-50">|</span>
+        <i class="bi bi-clock"></i>
+        <span id="topbarClock"></span>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+        <span>Live Visitors: <strong id="visitorCount" class="text-warning">1,482</strong></span>
+
+    </div>
+</div>
+</div>
+
+<!-- navbar -->
+<nav class="navbar navbar-expand-xxl navbar-dark">
+<div class="container-fluid">
+
+    <div class="d-flex align-items-center gap-2 flex-shrink-0">
+        <a href="#home" class="brand" id="brandHomeLink">
+            <span class="brand-main"><i class="bi bi-cup-hot-fill"></i> Bakerz Bite</span>
+            <small>Artisan Bakery &amp; Patisserie</small>
+        </a>
+    </div>
+
+    <!-- icon dock on the right -->
+<div class="side-icon-dock" id="sideIconDock" aria-label="Quick Section Navigation">
+    <div id="sideDockSlider"></div>
+    <a href="#home" class="dock-item active" data-label="Home" aria-label="Home"><i class="bi bi-house-heart-fill"></i></a>
+    <a href="#categories" class="dock-item" data-label="Categories" aria-label="Categories"><i class="bi bi-grid-1x2-fill"></i></a>
+    <a href="#products" class="dock-item" data-label="Artisan Menu" aria-label="Artisan Menu"><i class="bi bi-cake2-fill"></i></a>
+    <a href="#cake-builder" class="dock-item" data-label="Custom Cake" aria-label="Custom Cake"><i class="bi bi-stars"></i></a>
+    <a href="#chefs" class="dock-item" data-label="Master Chefs" aria-label="Master Chefs"><i class="bi bi-person-hearts"></i></a>
+    <a href="#merchandise" class="dock-item" data-label="Merchandise" aria-label="Merchandise"><i class="bi bi-bag-heart-fill"></i></a>
+    <a href="#offers" class="dock-item" data-label="Offers" aria-label="Offers"><i class="bi bi-percent"></i></a>
+    <a href="#gallery" class="dock-item" data-label="Gallery" aria-label="Gallery"><i class="bi bi-camera-fill"></i></a>
+    <a href="#reserve" class="dock-item" data-label="Reserve" aria-label="Reserve"><i class="bi bi-calendar2-heart-fill"></i></a>
+    <a href="#about" class="dock-item" data-label="About" aria-label="About"><i class="bi bi-shop-window"></i></a>
+    <a href="#contact" class="dock-item" data-label="Contact" aria-label="Contact"><i class="bi bi-pin-map-fill"></i></a>
+</div>
+
+    <div class="collapse navbar-collapse order-3 order-xxl-2" id="navMenu">
+        <div class="nav-scroll-wrap mx-auto" id="navScrollWrap">
+            <div id="navSliderPill"></div>
+            <ul class="navbar-nav align-items-xxl-center" id="mainNavList">
+                <li class="nav-item"><a class="nav-link active" href="#home"><i class="bi bi-house-door-fill"></i> Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#categories"><i class="bi bi-grid-fill"></i> Categories</a></li>
+                <li class="nav-item"><a class="nav-link" href="#products"><i class="bi bi-cake2-fill"></i> Menu</a></li>
+                <li class="nav-item"><a class="nav-link" href="#cake-builder"><i class="bi bi-magic"></i> Custom Cake</a></li>
+                <li class="nav-item"><a class="nav-link" href="#chefs"><i class="bi bi-award-fill"></i> Chefs</a></li>
+                <li class="nav-item"><a class="nav-link" href="#merchandise"><i class="bi bi-bag-fill"></i> Merch</a></li>
+                <li class="nav-item"><a class="nav-link" href="#offers"><i class="bi bi-tag-fill"></i> Offers</a></li>
+                <li class="nav-item"><a class="nav-link" href="#gallery"><i class="bi bi-images"></i> Gallery</a></li>
+                <li class="nav-item"><a class="nav-link" href="#reserve"><i class="bi bi-calendar-heart-fill"></i> Book</a></li>
+                <li class="nav-item"><a class="nav-link" href="#about"><i class="bi bi-shop"></i> About</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact"><i class="bi bi-geo-alt-fill"></i> Contact</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- search, login and cart buttons -->
+    <div class="header-actions order-2 order-xxl-3">
+        <form class="search-box" id="headerSearchForm" role="search">
+            <input type="text" id="headerSearchInput" placeholder="Search bakes..." aria-label="Search bakes">
+            <button type="submit" aria-label="Submit Search"><i class="bi bi-search"></i></button>
+        </form>
+
+        <button type="button" class="login-nav-btn open-login-view" id="headerLoginBtn">
+            <i class="bi bi-person-circle"></i>
+            <span id="headerLoginLabel">Login</span>
+        </button>
+
+        <button type="button" class="cart-btn" data-bs-toggle="modal" data-bs-target="#cartModal">
+            <i class="bi bi-bag-heart-fill"></i>
+            <span class="d-none d-sm-inline">Cart</span>
+            <span class="badge bg-dark text-warning rounded-pill" id="cartCount">0</span>
+        </button>
+
+        <button class="navbar-toggler border-warning py-1 px-2" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon" style="width:1.1em;height:1.1em;"></span>
+        </button>
+    </div>
+
+</div>
+</nav>
+
+<!-- login and sign up page (shown instead of the main site) -->
+<section id="loginPageSection" aria-label="Member Login and Registration Portal">
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4 mx-auto" style="max-width:960px;">
+        <button type="button" class="btn btn-outline-warning rounded-pill fw-bold" id="backToBakeryBtn">
+            <i class="bi bi-arrow-left me-1"></i> Back to Bakerz Bite Store
+        </button>
+        <span class="text-warning small fw-semibold"><i class="bi bi-shield-lock-fill me-1"></i> Bakerz Bite Member Club &amp; Rewards</span>
+    </div>
+
+    <div class="auth-card">
+        <div class="row g-0">
+            <!-- left panel -->
+            <div class="col-lg-5">
+                <div class="auth-banner">
+                    <div>
+                        <span class="badge bg-warning text-dark rounded-pill mb-3 px-3 py-2 fw-bold">ROYAL PATISSERIE CLUB</span>
+                        <h2 style="font-family:'Cormorant Garamond',serif;font-size:38px;color:var(--gold);line-height:1.1;">
+                            Welcome to Bakerz Bite
+                        </h2>
+                        <p class="small text-light opacity-75 mt-2">
+                            Sign in to unlock instant 15% member discounts, track custom wedding &amp; celebration cakes, and save your Clifton cafe table bookings.
+                        </p>
+                    </div>
+
+                    <div class="my-4">
+                        <img src="assets/images/products/belgian-chocolate-truffle-cake.jpg"
+                             alt="Signature Chocolate Truffle Cake"
+                             class="w-100 rounded-4 border border-warning" style="aspect-ratio:16/10;object-fit:cover;">
+                    </div>
+
+                    <div class="small text-warning">
+                        <i class="bi bi-star-fill"></i> <i class="bi bi-star-fill"></i> <i class="bi bi-star-fill"></i> <i class="bi bi-star-fill"></i> <i class="bi bi-star-fill"></i>
+                        <span class="text-light ms-1">Trusted by 12,000+ dessert lovers in Karachi</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- right panel: sign in, sign up or profile -->
+            <div class="col-lg-7 p-4 p-md-5 bg-white">
+                <!-- what a signed-in member sees -->
+                <div id="loggedInDashboard" class="d-none">
+                    <div class="text-center py-3">
+                        <div class="rounded-circle bg-warning text-dark d-inline-flex align-items-center justify-content-center mb-3" style="width:72px;height:72px;font-size:32px;">
+                            <i class="bi bi-person-check-fill"></i>
+                        </div>
+                        <h3 style="font-family:'Cormorant Garamond',serif;font-weight:700;" id="dashboardUserName">Welcome Back!</h3>
+                        <p class="text-muted small mb-3" id="dashboardUserEmail">member@bakerzbite.pk</p>
+                        <div class="alert alert-warning text-start small rounded-4">
+                            <strong><i class="bi bi-gift-fill me-1"></i> Active Member Perk:</strong> Use promo code <code>ROYAL15</code> at checkout for 15% OFF your order!
+                        </div>
+                        <div class="d-flex justify-content-center gap-2 flex-wrap mt-4">
+                            <button type="button" class="main-btn" id="continueShoppingBtn">
+                                <i class="bi bi-bag-heart-fill"></i> Explore Menu
+                            </button>
+                            <button type="button" class="btn btn-outline-danger rounded-pill px-4 fw-bold" id="logoutMemberBtn">
+                                <i class="bi bi-box-arrow-right me-1"></i> Sign Out
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- tabs for guests -->
+                <div id="guestAuthForms">
+                    <div class="d-flex gap-2 mb-4">
+                        <button type="button" class="auth-tab-btn active" data-auth-tab="loginFormPane">
+                            <i class="bi bi-box-arrow-in-right me-1"></i> Sign In
+                        </button>
+                        <button type="button" class="auth-tab-btn" data-auth-tab="registerFormPane">
+                            <i class="bi bi-person-plus-fill me-1"></i> Create Account
+                        </button>
+                    </div>
+
+                    <!-- sign in form -->
+                    <div id="loginFormPane">
+                        <h4 style="font-family:'Cormorant Garamond',serif;font-weight:700;font-size:30px;">Member Sign In</h4>
+                        <p class="text-muted small mb-4">Enter your email and password to access your Bakerz Bite account.</p>
+
+                        <form id="memberLoginForm">
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold small" for="loginEmail">Email Address</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i class="bi bi-envelope"></i></span>
+                                    <input type="email" class="form-control" id="loginEmail" placeholder="you@example.com" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold small" for="loginPassword">Password</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i class="bi bi-lock"></i></span>
+                                    <input type="password" class="form-control" id="loginPassword" placeholder="••••••••" required>
+                                    <button class="btn btn-outline-secondary" type="button" id="toggleLoginPass" aria-label="Show or hide password"><i class="bi bi-eye"></i></button>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mb-4 small">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="rememberMe" checked>
+                                    <label class="form-check-label" for="rememberMe">Keep me signed in</label>
+                                </div>
+                                <button type="button" class="btn btn-link btn-sm text-decoration-none p-0 fw-bold text-warning" id="demoFillLoginBtn">
+                                    Fill Demo Credentials
+                                </button>
+                            </div>
+                            <button type="submit" class="main-btn w-100 justify-content-center py-2">
+                                <i class="bi bi-unlock-fill"></i> Sign In to Bakerz Bite
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- create account form -->
+                    <div id="registerFormPane" class="d-none">
+                        <h4 style="font-family:'Cormorant Garamond',serif;font-weight:700;font-size:30px;">Join the Patisserie Club</h4>
+                        <p class="text-muted small mb-4">Create your free account for faster checkout and birthday cake treats.</p>
+
+                        <form id="memberRegisterForm">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold small" for="regName">Full Name</label>
+                                    <input type="text" class="form-control" id="regName" placeholder="Ayesha Khan" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold small" for="regPhone">Phone Number</label>
+                                    <input type="tel" class="form-control" id="regPhone" placeholder="+92 300 1234567" required>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold small" for="regEmail">Email Address</label>
+                                    <input type="email" class="form-control" id="regEmail" placeholder="ayesha@example.com" required>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold small" for="regPassword">Create Password</label>
+                                    <input type="password" class="form-control" id="regPassword" placeholder="Minimum 6 characters" minlength="6" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="main-btn w-100 justify-content-center py-2 mt-4">
+                                <i class="bi bi-person-plus-fill"></i> Create Member Account
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- main site -->
+<main id="mainBakerySite" tabindex="-1">
+
+<!-- hero slider (slides are built in main.js) -->
+<section id="home" class="hero-carousel">
+    <div class="hero-glow"></div>
+    <div id="heroSlider" class="carousel slide carousel-fade">
+        <div class="carousel-indicators" id="heroIndicators"></div>
+        <div class="carousel-inner" id="heroSlidesContainer"></div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroSlider" data-bs-slide="prev" aria-label="Previous slide" style="width:4%;z-index:4;">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroSlider" data-bs-slide="next" aria-label="Next slide" style="width:4%;z-index:4;">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+</section>
+
+<!-- scrolling strip under the hero -->
+<div class="luxury-marquee">
+    <div class="marquee-track">
+        <span><i class="bi bi-stars"></i> 100% Pure French Butter</span>
+        <span><i class="bi bi-award-fill"></i> Baked Fresh Every Morning at 5:00 AM</span>
+        <span><i class="bi bi-heart-fill"></i> Belgian Couverture Chocolate</span>
+        <span><i class="bi bi-truck"></i> Same-Day Chilled Delivery in Karachi</span>
+        <span><i class="bi bi-stars"></i> Custom Wedding &amp; Celebration Cakes</span>
+        <span><i class="bi bi-cup-hot-fill"></i> Single-Origin Espresso Bar</span>
+        <!-- same items again so the loop has no gap -->
+        <span><i class="bi bi-stars"></i> 100% Pure French Butter</span>
+        <span><i class="bi bi-award-fill"></i> Baked Fresh Every Morning at 5:00 AM</span>
+        <span><i class="bi bi-heart-fill"></i> Belgian Couverture Chocolate</span>
+        <span><i class="bi bi-truck"></i> Same-Day Chilled Delivery in Karachi</span>
+        <span><i class="bi bi-stars"></i> Custom Wedding &amp; Celebration Cakes</span>
+        <span><i class="bi bi-cup-hot-fill"></i> Single-Origin Espresso Bar</span>
+    </div>
+</div>
+
+<!-- categories -->
+<section id="categories">
+<div class="container">
+    <span class="section-eyebrow">Curated Collections</span>
+    <h2 class="section-title">Explore Our <span>Signature Categories</span></h2>
+    <div class="row g-4" id="categoriesGrid"></div>
+</div>
+</section>
+
+<!-- menu with filters -->
+<section id="products" class="bg-cream-alt">
+<div class="container">
+    <span class="section-eyebrow">Fresh From The Oven</span>
+    <h2 class="section-title">Our Artisan <span>Patisserie Menu</span></h2>
+
+    <div class="row g-4">
+        <!-- filters -->
+        <div class="col-lg-3">
+            <div class="filter-box">
+                <h4><i class="bi bi-sliders2 me-2"></i>Filter Menu</h4>
+                <p class="small text-light opacity-75 mb-2">Live JSON catalog filtering powered by jQuery</p>
+
+                <label for="filterCategory">Category</label>
+                <select class="form-select form-select-sm mt-1" id="filterCategory">
+                    <option value="All">All Categories</option>
+                </select>
+
+                <label for="filterPrice">Max Price: <strong id="priceVal" class="text-warning">PKR 6,000</strong></label>
+                <input type="range" class="form-range mt-1" id="filterPrice" min="500" max="6000" step="100" value="6000">
+
+                <label for="filterSort">Sort By</label>
+                <select class="form-select form-select-sm mt-1" id="filterSort">
+                    <option value="default">Featured Selection</option>
+                    <option value="low">Price: Low to High</option>
+                    <option value="high">Price: High to Low</option>
+                    <option value="name">Alphabetical (A-Z)</option>
+                </select>
+
+                <label for="filterSearch">Keyword</label>
+                <input type="text" class="form-control form-control-sm mt-1" id="filterSearch" placeholder="e.g. Truffle, Croissant...">
+
+                <button type="button" class="btn btn-outline-warning btn-sm w-100 mt-3 rounded-pill fw-bold" id="resetFiltersBtn">
+                    <i class="bi bi-arrow-counterclockwise me-1"></i> Reset All Filters
+                </button>
+            </div>
+        </div>
+
+        <!-- product cards -->
+        <div class="col-lg-9">
+            <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                <span class="fw-semibold small text-muted" id="productResultCount">Showing all items</span>
+                <span class="badge bg-dark text-warning px-3 py-2 rounded-pill"><i class="bi bi-filetype-json me-1"></i> Live JSON Data Store</span>
+            </div>
+            <div class="row g-4" id="productsGrid"></div>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- custom cake builder -->
+<section id="cake-builder">
+<div class="container">
+    <span class="section-eyebrow">Bespoke Creations</span>
+    <h2 class="section-title">Custom Cake <span>Design Studio</span></h2>
+
+    <div class="builder-box">
+        <div class="row g-4 align-items-center">
+            <div class="col-lg-5">
+                <div class="builder-preview">
+                    <img id="builderCakeImg" src="assets/images/products/belgian-chocolate-truffle-cake.jpg" alt="Custom Cake Preview">
+                    <span class="builder-tag" id="builderWeightTag">2 Pounds</span>
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <h4 style="font-family:'Cormorant Garamond',serif;font-weight:700;font-size:30px;">Craft Your Dream Celebration Cake</h4>
+                <p class="small text-muted mb-3">Select your sponge, frosting, size, and personalized message below.</p>
+
+                <div class="mb-3">
+                    <label class="fw-bold small d-block mb-2">1. Select Signature Sponge Flavor</label>
+                    <div class="d-flex flex-wrap gap-2" id="builderFlavors"></div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="fw-bold small d-block mb-2">2. Choose Cake Weight</label>
+                    <div class="d-flex flex-wrap gap-2" id="builderWeights"></div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="fw-bold small d-block mb-2">3. Luxury Topping &amp; Finish</label>
+                    <div class="d-flex flex-wrap gap-2" id="builderToppings"></div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="fw-bold small d-block mb-1" for="cakeMessageInput">4. Chocolate Plaque Message</label>
+                    <input type="text" class="form-control" id="cakeMessageInput" placeholder="e.g. Happy Birthday Zara!" maxlength="40">
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 pt-3 border-top">
+                    <div>
+                        <span class="small text-muted d-block">Estimated Custom Total</span>
+                        <span class="price fs-3" id="builderTotalPrice">PKR 3,800</span>
+                    </div>
+                    <button type="button" class="main-btn" id="addCustomCakeBtn">
+                        <i class="bi bi-bag-plus-fill"></i> Add Custom Cake to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- chefs -->
+<section id="chefs" class="bg-cream-alt">
+<div class="container">
+    <span class="section-eyebrow">Culinary Artisans</span>
+    <h2 class="section-title">Meet Our <span>Master Pastry Chefs</span></h2>
+    <div class="row g-4" id="chefsGrid"></div>
+</div>
+</section>
+
+<!-- merchandise -->
+<section id="merchandise">
+<div class="container">
+    <span class="section-eyebrow">Bakerz Bite Lifestyle</span>
+    <h2 class="section-title">Artisan <span>Merchandise &amp; Gifts</span></h2>
+    <div class="row g-4" id="merchGrid"></div>
+</div>
+</section>
+
+<!-- offers -->
+<section id="offers" class="bg-cream-alt">
+<div class="container">
+    <span class="section-eyebrow">Limited Time Privileges</span>
+    <h2 class="section-title">Seasonal <span>Offers &amp; Combos</span></h2>
+    <div class="row g-4" id="offersGrid"></div>
+</div>
+</section>
+
+<!-- gallery -->
+<section id="gallery">
+<div class="container">
+    <span class="section-eyebrow">Visual Indulgence</span>
+    <h2 class="section-title">Patisserie <span>Showcase Gallery</span></h2>
+    <div class="row g-4" id="galleryGrid"></div>
+</div>
+</section>
+
+<!-- table booking and reviews -->
+<section id="reserve" class="bg-cream-alt">
+<div class="container">
+    <span class="section-eyebrow">Dine &amp; Experience</span>
+    <h2 class="section-title">Reserve a Table &amp; <span>Guest Reviews</span></h2>
+
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="info-box">
+                <h4><i class="bi bi-calendar-heart-fill text-warning me-2"></i>Book Clifton Cafe Lounge</h4>
+                <p class="small text-muted mb-3">Enjoy high-tea, warm croissants, and artisan coffee at our flagship Clifton Block 4 lounge.</p>
+
+                <form id="reservationForm">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold" for="resName">Guest Name</label>
+                            <input type="text" class="form-control" id="resName" required placeholder="Your full name">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold" for="resPhone">Phone Number</label>
+                            <input type="tel" class="form-control" id="resPhone" required placeholder="+92 3XX XXXXXXX">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold" for="resDate">Date</label>
+                            <input type="date" class="form-control" id="resDate" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold" for="resGuests">Guests</label>
+                            <select class="form-select" id="resGuests">
+                                <option>2 Guests (Intimate Table)</option>
+                                <option>4 Guests (Family Booth)</option>
+                                <option>6 Guests (High-Tea Lounge)</option>
+                                <option>8+ Guests (Private Celebration)</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label small fw-bold" for="resNotes">Special Requests</label>
+                            <input type="text" class="form-control" id="resNotes" placeholder="Window seat, birthday sparkler, dietary notes...">
+                        </div>
+                    </div>
+                    <button type="submit" class="main-btn mt-4">
+                        <i class="bi bi-check2-circle"></i> Confirm Table Reservation
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="feedback-box">
+                <h5><i class="bi bi-chat-heart-fill text-warning me-2"></i>Share Your Experience</h5>
+                <form id="reviewForm" class="mb-3">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <span class="small fw-bold">Your Rating:</span>
+                        <div class="rating-input" id="starRatingInput">
+                            <span data-star="1" class="selected">&#9733;</span>
+                            <span data-star="2" class="selected">&#9733;</span>
+                            <span data-star="3" class="selected">&#9733;</span>
+                            <span data-star="4" class="selected">&#9733;</span>
+                            <span data-star="5" class="selected">&#9733;</span>
+                        </div>
+                    </div>
+                    <div class="input-group mb-2">
+                        <input type="text" class="form-control" id="reviewerName" placeholder="Your Name" required>
+                        <input type="text" class="form-control" id="reviewerComment" placeholder="Write your review..." required>
+                        <button class="btn btn-warning fw-bold" type="submit">Post</button>
+                    </div>
+                </form>
+
+                <div id="reviewsList" style="max-height:220px;overflow-y:auto;"></div>
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- about -->
+<section id="about">
+<div class="container">
+    <span class="section-eyebrow">Heritage &amp; Craft</span>
+    <h2 class="section-title">About <span>Bakerz Bite</span></h2>
+    <div class="row g-4 align-items-center">
+        <div class="col-lg-6">
+            <div class="about-img-box">
+                <img src="assets/images/products/artisan-bakery-kitchen.jpg" alt="Bakerz Bite Artisan Kitchen">
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <h3 style="font-family:'Cormorant Garamond',serif;font-weight:700;font-size:34px;">Where Parisian Patisserie Meets Warm Hospitality</h3>
+            <p class="mt-2" style="line-height:1.75;">
+                Founded in the heart of Clifton Block 4, Karachi, <strong>Bakerz Bite</strong> was born from a simple obsession: crafting honest, small-batch breads, viennoiserie, and bespoke celebration cakes using pure French cultured butter, single-origin Belgian couverture, and organic stone-milled flour.
+            </p>
+            <div class="row g-3 my-3">
+                <div class="col-4 text-center">
+                    <div class="p-3 rounded-4 bg-white border">
+                        <h4 class="fw-bold text-warning mb-0">100%</h4>
+                        <small class="fw-semibold">Pure Butter</small>
+                    </div>
+                </div>
+                <div class="col-4 text-center">
+                    <div class="p-3 rounded-4 bg-white border">
+                        <h4 class="fw-bold text-warning mb-0">45+</h4>
+                        <small class="fw-semibold">Daily Bakes</small>
+                    </div>
+                </div>
+                <div class="col-4 text-center">
+                    <div class="p-3 rounded-4 bg-white border">
+                        <h4 class="fw-bold text-warning mb-0">4.9★</h4>
+                        <small class="fw-semibold">Guest Rating</small>
+                    </div>
+                </div>
+            </div>
+            <a href="#products" class="main-btn"><i class="bi bi-cake2-fill"></i> Explore Full Menu</a>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- contact and FAQ -->
+<section id="contact" class="bg-cream-alt">
+<div class="container">
+    <span class="section-eyebrow">Visit Or Reach Out</span>
+    <h2 class="section-title">Contact Us &amp; <span>FAQs</span></h2>
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <div class="doc-card">
+                <h4>Flagship Patisserie</h4>
+                <div class="contact-line"><i class="bi bi-geo-alt-fill"></i><span>Plot 14-C, Clifton Block 4, Near Boat Basin, Karachi</span></div>
+                <div class="contact-line"><i class="bi bi-telephone-fill"></i><a href="tel:+922135839900" class="contact-link">+92 (21) 3583-9900</a></div>
+                <div class="contact-line"><i class="bi bi-envelope-fill"></i><a href="mailto:hello@bakerzbite.pk" class="contact-link">hello@bakerzbite.pk</a></div>
+                <div class="contact-line"><i class="bi bi-clock-fill"></i><span>Daily: 7:30 AM – 12:00 Midnight</span></div>
+                <div class="map-frame">
+                    <iframe title="Clifton Karachi Map" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=67.0200%2C24.8050%2C67.0450%2C24.8250&amp;layer=mapnik"></iframe>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-7">
+            <div class="doc-card">
+                <h4>Frequently Asked Questions</h4>
+                <div class="accordion" id="faqAccordion"></div>
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+
+</main>
+
+<!-- footer -->
+<footer>
+<div class="container">
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <h5>Bakerz Bite</h5>
+            <p class="small opacity-75">Luxury Artisan Bakery, Patisserie &amp; Cafe in Clifton Block 4, Karachi. Crafted fresh daily with passion and precision.</p>
+        </div>
+        <div class="col-lg-4">
+            <h6 class="text-warning fw-bold text-uppercase mb-2">Quick Links</h6>
+            <ul class="list-unstyled small">
+                <li><a href="#products">Artisan Menu</a></li>
+                <li><a href="#cake-builder">Custom Cake Studio</a></li>
+                <li><a href="#chefs">Master Pastry Chefs</a></li>
+                <li><a href="javascript:void(0)" class="open-login-view">Member Login / Register</a></li>
+            </ul>
+        </div>
+        <div class="col-lg-4">
+            <h6 class="text-warning fw-bold text-uppercase mb-2">Newsletter</h6>
+            <form id="newsletterForm" class="input-group input-group-sm">
+                <input type="email" class="form-control" placeholder="Enter your email" aria-label="Email address" required>
+                <button class="btn btn-warning fw-bold" type="submit">Join</button>
+            </form>
+            <p class="small opacity-75 mt-3 mb-0">&copy; 2026 Bakerz Bite Patisserie. All Rights Reserved.</p>
+        </div>
+    </div>
+</div>
+</footer>
+
+<!-- ticker at the bottom -->
+<div class="ticker">
+    <div class="ticker-text" id="bottomTickerText">
+        Welcome to Bakerz Bite Clifton Block 4, Karachi • Fresh Croissants &amp; Sourdough Out of the Oven • Use Code ROYAL15 for 15% Off Member Orders!
+    </div>
+</div>
+
+<!-- product details popup -->
+<div class="modal fade" id="productModal" tabindex="-1" aria-hidden="true">
+<div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h5 class="modal-title" id="modalProdTitle">Item Specification</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+            <img id="modalProdImg" src="" alt="" class="modal-product-img mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge bg-warning text-dark" id="modalProdCat">Category</span>
+                <span class="price" id="modalProdPrice">PKR 0</span>
+            </div>
+            <p class="small text-muted" id="modalProdDesc"></p>
+            <div class="p-2 rounded bg-light small mb-3">
+                <strong><i class="bi bi-info-circle text-warning me-1"></i> Ingredients &amp; Allergens:</strong>
+                <span id="modalProdSpecs"></span>
+            </div>
+            <button type="button" class="main-btn w-100 justify-content-center" id="modalAddCartBtn">
+                <i class="bi bi-bag-plus-fill"></i> Add to Shopping Bag
+            </button>
+        </div>
+    </div>
+</div>
+</div>
+
+<!-- shopping bag popup -->
+<div class="modal fade" id="cartModal" tabindex="-1" aria-hidden="true">
+<div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h5 class="modal-title"><i class="bi bi-bag-heart-fill text-warning me-2"></i>Your Bakerz Bite Bag</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+            <div id="cartItemsContainer"></div>
+            <div class="input-group input-group-sm mt-3">
+                <input type="text" class="form-control" id="promoInput" placeholder="Promo code (member code: ROYAL15)" aria-label="Promo code" autocomplete="off">
+                <button class="btn btn-outline-dark" type="button" id="applyPromoBtn">Apply</button>
+            </div>
+            <p class="small mt-2 mb-0" id="promoStatus" role="status" aria-live="polite"></p>
+            <div class="d-flex justify-content-between small text-success mt-3 d-none" id="cartDiscountRow">
+                <span>Member discount (15%)</span><strong id="cartDiscountAmount"></strong>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mt-2 pt-3 border-top">
+                <span class="fw-bold fs-5">Total Amount:</span>
+                <span class="price fs-4" id="cartTotalAmount">PKR 0</span>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary rounded-pill" data-bs-dismiss="modal">Continue Browsing</button>
+            <button type="button" class="main-btn" id="checkoutBtn"><i class="bi bi-check-circle-fill"></i> Place Order Now</button>
+        </div>
+    </div>
+</div>
+</div>
+
+<!-- secure-style checkout flow (demo/manual payment confirmation until a gateway is connected) -->
+<div class="modal fade" id="checkoutModal" tabindex="-1" aria-hidden="true">
+ <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable"><div class="modal-content checkout-content">
+  <div class="modal-header"><div><h5 class="modal-title"><i class="bi bi-bag-check-fill text-warning me-2"></i>Complete Your Order</h5><small class="text-muted">Delivery details and payment method</small></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+  <form id="checkoutForm"><div class="modal-body"><div class="row g-3">
+   <div class="col-md-6"><label class="form-label" for="checkoutName">Full name</label><input class="form-control" id="checkoutName" required autocomplete="name"></div>
+   <div class="col-md-6"><label class="form-label" for="checkoutPhone">Phone number</label><input class="form-control" id="checkoutPhone" required type="tel" placeholder="03xx xxxxxxx" autocomplete="tel"></div>
+   <div class="col-12"><label class="form-label" for="checkoutAddress">Delivery address</label><textarea class="form-control" id="checkoutAddress" rows="2" required placeholder="House, street, area and city" autocomplete="street-address"></textarea></div>
+   <div class="col-md-6"><label class="form-label" for="checkoutDate">Preferred delivery date</label><input class="form-control" id="checkoutDate" type="date" required></div>
+   <div class="col-md-6"><label class="form-label" for="checkoutNotes">Order notes (optional)</label><input class="form-control" id="checkoutNotes" placeholder="Any delivery instructions"></div>
+   <div class="col-12"><div class="fw-bold mb-2">Choose payment method</div><div class="payment-options">
+    <label class="payment-choice"><input type="radio" name="paymentMethod" value="Cash on Delivery" checked><span><i class="bi bi-cash-coin"></i><b>Cash on Delivery</b><small>Pay when your order arrives</small></span></label>
+    <label class="payment-choice"><input type="radio" name="paymentMethod" value="JazzCash"><span><i class="bi bi-phone"></i><b>JazzCash</b><small>Manual transfer; payment is verified by the bakery</small></span></label>
+    <label class="payment-choice"><input type="radio" name="paymentMethod" value="Easypaisa"><span><i class="bi bi-wallet2"></i><b>Easypaisa</b><small>Manual transfer; payment is verified by the bakery</small></span></label>
+    <label class="payment-choice"><input type="radio" name="paymentMethod" value="Bank Transfer"><span><i class="bi bi-bank"></i><b>Bank Transfer</b><small>Manual transfer; payment is verified by the bakery</small></span></label>
+   </div><div class="payment-note" id="paymentNote">You will pay in cash when your order is delivered.</div><div class="small text-muted mt-2">Online wallet/bank payments are recorded as pending until real account details and payment verification are configured. No card or wallet details are collected here.</div></div>
+   <div class="col-12"><div class="checkout-total"><span>Order total</span><strong id="checkoutTotal">PKR 0</strong></div></div>
+  </div></div><div class="modal-footer"><button type="button" class="btn btn-outline-secondary rounded-pill" data-bs-dismiss="modal">Back</button><button class="main-btn" type="submit"><i class="bi bi-check-circle-fill"></i> Confirm Order</button></div></form>
+ </div></div>
+</div>
+
+<!-- Bakerz Bite smart bakery assistant -->
+<div class="bakery-assistant" id="bakeryAssistant">
+ <button class="assistant-launcher" id="assistantLauncher" type="button" aria-label="Open Bakerz Bite assistant"><i class="bi bi-chat-heart-fill"></i><span>Ask Bakerz</span></button>
+ <section class="assistant-panel" id="assistantPanel" aria-label="Bakerz Bite assistant" hidden>
+  <header><div><strong><i class="bi bi-stars me-2"></i>Bakerz Assistant</strong><small>Menu, cakes and ordering help</small></div><button type="button" id="assistantClose" aria-label="Close assistant"><i class="bi bi-x-lg"></i></button></header>
+  <div class="assistant-messages" id="assistantMessages" aria-live="polite"><div class="assistant-bubble bot">Hello! 🥐 I can help you find a bake, understand custom cakes, or place an order. What are you craving?</div></div>
+  <div class="assistant-suggestions"><button type="button" data-prompt="Recommend a cake">Cakes</button><button type="button" data-prompt="How do I order?">How to order</button><button type="button" data-prompt="What payment methods are available?">Payments</button></div>
+  <form id="assistantForm"><input id="assistantInput" type="text" placeholder="Ask about our bakery..." autocomplete="off" aria-label="Ask the bakery assistant"><button type="submit" aria-label="Send message"><i class="bi bi-send-fill"></i></button></form>
+  <small class="assistant-disclaimer">Automated website assistant · For final confirmation, contact the bakery.</small>
+ </section>
+</div>
+
+<!-- gallery popup -->
+<div class="modal fade" id="galleryModal" tabindex="-1" aria-hidden="true">
+<div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content bg-dark text-white">
+        <div class="modal-header border-0">
+            <h5 class="modal-title text-warning" id="galleryModalTitle">Showcase</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body text-center p-2">
+            <img id="galleryModalImg" src="" alt="" class="img-fluid rounded-3" style="max-height:72vh;">
+        </div>
+    </div>
+</div>
+</div>
+
+<!-- scripts: jQuery and Bootstrap -->
+<script src="assets/vendor/jquery/jquery.min.js"></script>
+<script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script>
+// If a library fails to load, don't leave the visitor stuck on the loading screen.
+window.addEventListener("load", function () {
+    setTimeout(function () {
+        var loader = document.getElementById("pagePreloader");
+        if (loader) loader.classList.add("loaded");
+        document.body.classList.remove("is-loading");
+        if (typeof window.jQuery === "undefined" || typeof window.bootstrap === "undefined") {
+            var warning = document.getElementById("libWarning");
+            if (warning) warning.hidden = false;
+        }
+    }, 2500);
+});
+</script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

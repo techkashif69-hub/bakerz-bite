@@ -1,0 +1,42 @@
+Image credits
+=============
+
+All photos used by the site are stored in this project.
+Food, cafe and shop photos are in assets/images/products.
+Chef portraits are in assets/images/chefs.
+
+Photo file                                 Unsplash photo ID
+----------------------------------------   -------------------------------------------
+almond-croissant.jpg                       photo-1710220988376-16dbd51fd1de
+artisan-bakery-kitchen.jpg                 photo-1517433670267-08bbd4be890f
+cafe-glass.jpg                             photo-1572116469696-31de0f17cc34
+canvas-tote-bag.jpg                        photo-1544816155-12df9643f363
+celebration-cake.jpg                       photo-1464349095431-e9a21285b5f3
+ceramic-mug.jpg                            photo-1514228742587-6b1558fcca3d
+chocolate-eclair.jpg                       photo-1643136363930-40a1b58b2a62
+chocolate-ganache-cupcake.jpg              photo-1567022405855-fc2ce6befe33
+chunky-dark-chocolate-cookie.jpg           photo-1499636136210-6f4ee915583e
+cinnamon-swirl-roll.jpg                    photo-1509365465985-25d11c17e812
+dark-chocolate-celebration-cake.jpg        photo-1464942867418-a75a06057ee5
+double-chocolate-fudge-brownie.jpg         photo-1606313564200-e75d5e30476c
+fresh-bakery-counter.jpg                   photo-1509440159596-0249088772ff
+french-butter-croissant.jpg                photo-1555507036-ab1f4038808a
+handcrafted-latte-art.jpg                  photo-1514432324607-a09d9b4aefdd
+iced-cinnamon-roll.jpg                     photo-1668015826833-9aeafb608ccd
+lemon-meringue-pie.jpg                     photo-1511029107878-7b524f99db63
+oatmeal-raisin-cookie.jpg                  photo-1652282561156-d02574e618f1
+pecan-pie.jpg                              photo-1619051805375-7b83440bb11b
+pistachio-cream-tartlet.jpg                photo-1702745284678-2ae974a7f0aa
+red-velvet-cupcake.jpg                     photo-1614707267537-b85aaf00c4b7
+red-velvet-layer-cake.jpg                  photo-1586788680434-30d324b2d46f
+sea-salt-chocolate-cookie.jpg              photo-1657418830273-40c19cfff4d7
+serving-tray.jpg                           photo-1586023492125-27b2c045efd7
+spiced-orchard-apple-pie.jpg               photo-1535920527002-b35e96722eb9
+sticky-pecan-roll.jpg                      photo-1641339018973-3d9ff9330cb3
+vanilla-bean-celebration-cupcake.jpg       photo-1486427944299-d1955d23e34d
+walnut-fudge-brownie.jpg                   photo-1610611424854-5e07032143d8
+wild-berry-cream-layer-cake.jpg            photo-1565958011703-44f9829ba187
+
+Product photos come from Unsplash (license: https://unsplash.com/license).
+The bakery names, descriptions and prices are sample content. Please check them
+before using the site for a real business.
